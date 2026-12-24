@@ -413,7 +413,7 @@ function applyLang() {
 
 const $ = i => document.getElementById(i), cv = $('cv'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* รอคอยรับเสด็จ: เปิดคำอวยพรเที่ยงคืน เข้าวันที่ 25 ธ.ค. 2026 ตามเวลาไทย หรือเมื่อนีโน่สั่งเปิดจากกล่องจดหมาย */
-const FORCE = false; // true = เปิดให้ทุกคนจากตัวเว็บเลย ไม่ดูปุ่มในกล่องจดหมาย
+const FORCE = true; // true = เปิดให้ทุกคนจากตัวเว็บเลย ไม่ดูปุ่มในกล่องจดหมาย
 let opened = FORCE; if (!FORCE) try { opened = localStorage.getItem('card_open') === '1'; } catch (e) {}
 let openAt = Date.UTC(2026, 11, 24, 17), skew = 0, turning = 0; const early = location.hash === '#nino';
 let advent = !early && !opened && Date.now() < openAt;
