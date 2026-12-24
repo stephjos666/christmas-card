@@ -459,8 +459,12 @@ async function special(n) { // ข้อความเฉพาะคนถู�
 }
 /* สุ่มไม่ซ้ำจนกว่าจะครบทุกข้อความ จำไว้ในเครื่องของคนเปิด */
 function drawWish() { let b = []; try { b = JSON.parse(localStorage.getItem('card_wishes')) || []; } catch (e) {} b = Array.isArray(b) ? b.filter(i => WISHES[i]) : []; if (!b.length) { b = WISHES.map((_, i) => i); for (let i = b.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [b[i], b[k]] = [b[k], b[i]]; } } const i = b.pop(); try { localStorage.setItem('card_wishes', JSON.stringify(b)); } catch (e) {} return i; }
+/* คนพิเศษพิมพ์ชื่อเดิมซ้ำ: ครั้งแรกได้ข้อความเฉพาะคน ครั้งต่อไปได้คำอวยพรอื่น แล้วสลับกันไป จำไว้ในเครื่อง */
+let shown = {}; try { shown = JSON.parse(localStorage.getItem('card_special')) || {}; } catch (e) {}
+function turnFor(text) { let h = 0; for (const x of text) h = (h * 31 + x.codePointAt(0)) >>> 0; const mine = !shown[h]; shown[h] = mine ? 1 : 0; try { localStorage.setItem('card_special', JSON.stringify(shown)); } catch (e) {} return mine; }
 async function wish(name) {
   const n = norm(name); let s = null; for (const v of new Set([n, n.replace(/^(พี่|น้อง)/, '')])) if (v && !s) try { s = await special(v); } catch (e) {}
+  if (s && !turnFor(s.text)) s = null;
   const i = s ? 0 : drawWish(); return { name, special: !!s, th: s ? s.text : WISHES[i], en: s ? s.en : WISHES_EN[i], get text() { return this[lang]; } };
 }
 const sign = u => u.by || tr.from;
