@@ -2,12 +2,12 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>คำอวยพรคริสต์มาส จาก นีโน่</title>
+<title>Merry Christmas จาก นีโน่</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="มีคำอวยพรรออยู่ พิมพ์ชื่อเล่นเพื่อเปิดอ่าน">
 <meta name="theme-color" content="#07122e">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="สุขสันต์วันคริสต์มาส">
+<meta property="og:title" content="Merry Christmas">
 <meta property="og:description" content="มีคำอวยพรรออยู่ พิมพ์ชื่อเล่นเพื่อเปิดอ่าน">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://stephjos666.github.io/christmas-card/og.png">
@@ -26,7 +26,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07122e}
 body{font:400 18px/1.75 Trirong,"Noto Serif Thai",serif;color:#fdf6e3;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 #cv{position:fixed;left:0;top:0}
-h1,#nm,#fr{font-family:Charmonman,Trirong,cursive;font-weight:700}
+h1,#nm,#fr,#hd{font-family:Charmonman,Trirong,cursive;font-weight:700}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #ffe08f;outline-offset:3px}
@@ -41,7 +41,7 @@ button{cursor:pointer}
 .go{height:54px;border:0;border-radius:14px;background:#ffd978;color:#2a1c10;font-weight:600;padding:0 22px;white-space:nowrap}
 #em{min-height:1.75em;margin:8px 0 0!important;font-size:16px;color:#ffd9b8}
 #msg{top:var(--top);height:var(--mh);display:flex;flex-direction:column;justify-content:safe center;overflow:hidden auto;scrollbar-width:none}
-#hd{margin:0;font-size:clamp(17px,2.4vh,22px)}
+#hd{margin:0;font-size:clamp(22px,3.4vh,34px);line-height:1.4;color:#fff3d0}
 #nm{margin:0;padding-top:.12em;line-height:1.55;color:#ffe08f;white-space:nowrap;font-size:64px;text-shadow:0 0 26px rgba(255,205,100,.55),0 2px 8px rgba(7,18,46,.8)}
 #tx{margin:2px 0 0;font-size:clamp(17px,2.65vh,24px);line-height:1.8;white-space:pre-line}
 #fr{margin:8px 0 0;font-size:clamp(20px,2.9vh,28px);line-height:1.6;color:#ffe9b0}
@@ -52,15 +52,26 @@ body[data-s=read] #tx{transition-delay:1.5s}body[data-s=read] #fr{transition-del
 body[data-s=read] #nm{clip-path:inset(-40% -60vw -40% -60vw);transition:clip-path 1.7s cubic-bezier(.4,0,.3,1) .3s,opacity .1s}
 #act{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .8s}
 body[data-s=read] #act{opacity:1;pointer-events:auto;transition-delay:3.2s}
-#act button,#mu,#sv button{height:46px;border:0;border-radius:13px;padding:0 18px;font-size:16px;font-weight:600;background:#123257;color:#fdf6e3}
-#act .y,#sv .y{background:#ffd978;color:#2a1c10}
+#again{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));height:40px;border:0;border-radius:13px;padding:0 14px;font-size:15px;background:rgba(7,18,46,.6);z-index:2;opacity:0;pointer-events:none;transition:opacity .8s}
+body[data-s=read] #again{opacity:1;pointer-events:auto}
+#cv{touch-action:manipulation}body{user-select:none;-webkit-user-select:none}#in{user-select:text;-webkit-user-select:text}
+#gd{border:0;padding:20px 20px 24px;border-radius:22px;background:#0d2447;color:inherit;text-align:center;width:min(88vw,380px);overflow:visible}
+#gd::backdrop{background:rgba(4,10,28,.72)}
+#gp{margin:0 0 8px;font-weight:600;color:#ffe9b0}
+#gb{display:block;margin:0 auto;border:0;background:none;padding:14px 0 0}#gb[hidden]{display:none}#gb svg{overflow:visible}
+#gb .lid{transform-origin:180px 80px;transition:transform .5s cubic-bezier(.2,.9,.3,1),opacity .5s .2s}#gb.open .lid{transform:translate(40px,-70px) rotate(38deg);opacity:0}
+#gt{margin:14px 0 20px;font-size:22px;line-height:1.7;white-space:pre-line}
+.row{display:flex;gap:10px;justify-content:center}
+.cf{position:absolute;left:calc(50% - 5px);top:45%;width:10px;height:10px;border-radius:2px;pointer-events:none}
+#act button,#mu,#sv button,#gd .row button{height:46px;border:0;border-radius:13px;padding:0 18px;font-size:16px;font-weight:600;background:#123257;color:#fdf6e3}
+#act .y,#sv .y,#gd .row .y{background:#ffd978;color:#2a1c10}
 #mu{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));height:40px;padding:0 14px;font-size:15px;font-weight:400;background:rgba(7,18,46,.6);z-index:2}
 #sv{border:0;padding:16px;border-radius:22px;background:#0d2447;color:inherit;text-align:center;max-width:min(92vw,420px);max-height:96dvh}
 #sv::backdrop{background:rgba(4,10,28,.82)}
 #sv img{display:block;margin:0 auto;max-width:100%;max-height:calc(96dvh - 160px);border-radius:12px;-webkit-touch-callout:default}
 #sv p{margin:8px 0;font-size:16px}
 #sv div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-@media(min-width:700px) and (min-height:600px){#tx{font-size:23px}#hd{font-size:21px}#fr{font-size:30px}}
+@media(min-width:700px) and (min-height:600px){#tx{font-size:23px}#hd{font-size:32px}#fr{font-size:30px}}
 @media(max-width:400px){#ask form{flex-direction:column}.go{width:100%}#in{flex:none}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
@@ -70,16 +81,18 @@ body[data-s=read] #act{opacity:1;pointer-events:auto;transition-delay:3.2s}
 <button id="mu" aria-pressed="true">เพลง เปิด</button>
 <main>
   <section id="ask" class="box">
-    <h1>สุขสันต์วันคริสต์มาส</h1>
+    <h1>Merry Christmas</h1>
     <p>มีคำอวยพรรออยู่ พิมพ์ชื่อเล่นเพื่อเปิดอ่าน</p>
     <form id="f"><input id="in" maxlength="24" placeholder="ชื่อเล่น" aria-label="ชื่อเล่น" autocomplete="off" enterkeyhint="go"><button class="go">เปิดคำอวยพร</button></form>
     <p id="em" aria-live="polite"></p>
   </section>
   <section id="msg" class="box" hidden aria-live="polite">
-    <p id="hd">สุขสันต์วันคริสต์มาส</p><p id="nm"></p><p id="tx"></p><p id="fr">จาก นีโน่</p>
+    <p id="hd">Merry Christmas</p><p id="nm"></p><p id="tx"></p><p id="fr">จาก นีโน่</p>
   </section>
 </main>
-<div id="act"><button class="y" id="save">บันทึกเป็นรูป</button><button id="again">พิมพ์ชื่ออื่น</button></div>
+<div id="act"><button class="y" id="save">บันทึกเป็นรูป</button><button id="gift">เปิดของขวัญ</button></div>
+<button id="again">ชื่ออื่น</button>
+<dialog id="gd" aria-label="กล่องของขวัญ"><p id="gp" aria-live="polite"></p><button id="gb" aria-label="แตะเพื่อเปิดกล่องของขวัญ"><svg viewBox="0 0 200 190" width="200" height="190" aria-hidden="true"><path fill="#a83232" d="M28 82h144v92q0 8-8 8H36q-8 0-8-8z"/><path fill="#ffd978" d="M88 82h24v100H88z"/><g class="lid"><path fill="#c8423e" d="M18 56h164q5 0 5 5v22q0 5-5 5H18q-5 0-5-5V61q0-5 5-5z"/><path fill="#ffe08f" d="M86 56h28v32H86zM100 56Q58 58 50 38 48 14 72 20 94 28 100 56zM100 56q42 2 50-18 2-24-22-18-22 8-28 36z"/><path fill="#e0aa45" d="M94 53Q70 50 64 38q0-10 11-5 12 6 19 20zM106 53q24-3 30-15 0-10-11-5-12 6-19 20z"/></g></svg></button><div id="gr" hidden><p id="gt"></p><div class="row"><button class="y" id="gm">ขออีกกล่อง</button><button id="gc">ปิด</button></div></div></dialog>
 <dialog id="sv"><img id="im" alt="การ์ดอวยพรคริสต์มาส"><p>กดค้างที่รูปเพื่อบันทึก</p><div><button class="y" id="sh">แชร์หรือบันทึก</button><button id="cx">ปิด</button></div></dialog>
 <script>
 // ฉากคืนคริสต์มาส วาดด้วยโค้ดทั้งหมด ใช้ทั้งบนจอและตอนบันทึกเป็นรูป
@@ -157,7 +170,7 @@ function ground(c, L, lit) {
   const { W, H, u, cx, gy } = L; tree(c, cx - 205 * u, gy + 6 * u, 1.05 * u); tree(c, cx + 212 * u, gy + 8 * u, 1.2 * u, -1); tree(c, cx - 252 * u, gy + 12 * u, 1.35 * u); tree(c, cx + 262 * u, gy + 14 * u, .95 * u); if (W > 700) for (const [d, s] of [[330, 1.25], [385, .95], [450, 1.4], [540, 1.1]]) { tree(c, cx - d * u, gy + 16 * u, s * u); tree(c, cx + (d + 14) * u, gy + 17 * u, s * .92 * u); }
   let g = c.createLinearGradient(0, gy, 0, H); g.addColorStop(0, '#dfebf1'); g.addColorStop(1, '#8fb0c4'); c.fillStyle = g; c.beginPath(); c.moveTo(-10, gy + 10 * u); c.quadraticCurveTo(W * .25, gy - 8 * u, cx, gy + 2 * u); c.quadraticCurveTo(W * .8, gy + 8 * u, W + 10, gy - 2 * u); c.lineTo(W + 10, H + 10); c.lineTo(-10, H + 10); c.fill();
   if (lit > 0) { c.save(); c.translate(cx, gy + 10 * u); c.scale(1, .2); g = c.createRadialGradient(0, 0, 4, 0, 0, 190 * u); g.addColorStop(0, `rgba(255,214,130,${.95 * lit})`); g.addColorStop(1, 'rgba(255,214,130,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 190 * u, 0, TAU); c.fill(); c.restore(); }
-  sheep(c, cx + 146 * u, gy + 17 * u, .95 * u, 1, lit); sheep(c, cx + 176 * u, gy + 27 * u, .8 * u, 1, lit * .7); shepherd(c, cx - 146 * u, gy + 18 * u, .98 * u, lit); sheep(c, cx - 112 * u, gy + 26 * u, .78 * u, -1, lit);
+  shepherd(c, cx - 146 * u, gy + 18 * u, .98 * u, lit); if (L.live) return; sheep(c, cx + 146 * u, gy + 17 * u, .95 * u, 1, lit); sheep(c, cx + 176 * u, gy + 27 * u, .8 * u, 1, lit * .7); sheep(c, cx - 112 * u, gy + 26 * u, .78 * u, -1, lit);
 }
 function backdrop(c, L, lit) { sky(c, L); hill(c, L, L.gy - 92 * L.u, 34 * L.u, 5, '#3f7490'); town(c, L); hill(c, L, L.gy - 40 * L.u, 26 * L.u, 9, '#a9c6d2'); grotto(c, L, lit); ground(c, L, lit); }
 function twinkles(L) { const r = rng(2026), n = Math.round(cl(L.W * L.H / 4200, 70, 260)); return Array.from({ length: n }, () => ({ x: r() * L.W, y: Math.pow(r(), 1.25) * (L.gy - 110 * L.u), r: .5 + Math.pow(r(), 3) * 1.6, p: r() * TAU, s: .6 + r() * 1.8 })); }
@@ -232,7 +245,7 @@ let L, cx, dark, lite, tw, flakes, state = 'ask', t0 = 0, cur = null, W = 0, H =
 const el = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c; };
 function build(force) {
   const w = innerWidth, h = innerHeight; if (!force && w === W && (h === H || (h < H && document.activeElement === $('in')))) return; // แป้นพิมพ์ขึ้น ไม่ต้องวาดใหม่
-  W = w; H = h; DPR = Math.min(devicePixelRatio || 1, 2); L = layout(W, H); cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cx = cv.getContext('2d');
+  W = w; H = h; DPR = Math.min(devicePixelRatio || 1, 2); L = layout(W, H); L.live = 1; cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cx = cv.getContext('2d');
   [dark, lite] = [0, 1].map(k => { const c = el(W * DPR, H * DPR), x = c.getContext('2d'); x.scale(DPR, DPR); backdrop(x, L, k); return c; });
   tw = twinkles(L); const r = rng(9), n = Math.round(cl(W * H / 6500, 45, 130)); flakes = Array.from({ length: n }, () => ({ x: r() * W, y: r() * H, z: .4 + r() * r() * 1.5, p: r() * TAU }));
   const s = document.documentElement.style, top = L.side ? 14 : L.star.y + 46 * starK(), bot = L.side ? H - 72 : L.gy - 166 * L.u;
@@ -249,7 +262,7 @@ function frame(ms) {
   if (k > 0 && k < 1 && !calm) for (let i = 0; i < 2; i++) spark.push({ x: sx + (Math.random() - .5) * 8, y: sy + (Math.random() - .5) * 8, vx: (Math.random() - .5) * 16, vy: 8 + Math.random() * 18, a: 1, r: .8 + Math.random() * 1.6 });
   if (cur && cur.special && state === 'read' && !calm && Math.random() < dt * 7) spark.push({ x: Math.random() * W, y: -6, vx: (Math.random() - .5) * 10, vy: 34 + Math.random() * 30, a: 2.6, r: 1.6 + Math.random() * 2.4, st: 1 });
   spark = spark.filter(p => (p.a -= dt * .55) > 0); cx.fillStyle = '#ffe08f'; for (const p of spark) { p.x += p.vx * dt; p.y += p.vy * dt; cx.globalAlpha = Math.min(1, p.a); cx.beginPath(); if (p.st) { const q = p.r * 1.9; cx.moveTo(p.x, p.y - q); cx.quadraticCurveTo(p.x, p.y, p.x + q, p.y); cx.quadraticCurveTo(p.x, p.y, p.x, p.y + q); cx.quadraticCurveTo(p.x, p.y, p.x - q, p.y); cx.quadraticCurveTo(p.x, p.y, p.x, p.y - q); } else cx.arc(p.x, p.y, p.r, 0, TAU); cx.fill(); } cx.globalAlpha = 1;
-  bigStar(cx, sx, sy, s, calm ? 0 : t); snow(cx, dt, t);
+  bigStar(cx, sx, sy, s, calm ? 0 : t); drawPlay(cx, t, lit); snow(cx, dt, t);
   if (state === 'go' && el > GO + .5) read(); music();
 }
 function snow(c, dt, t) { c.fillStyle = '#fff'; for (const f of flakes) { if (!calm) { f.y += (12 + 20 * f.z) * dt; f.x += Math.sin(t * .6 + f.p) * 9 * dt * f.z; if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; } } c.globalAlpha = .4 + .28 * f.z; c.beginPath(); c.arc(f.x, f.y, 1.15 * f.z + .3, 0, TAU); c.fill(); } c.globalAlpha = 1; }
@@ -273,11 +286,11 @@ function fit() { const n = $('nm'), w = $('msg').clientWidth - 8; let s = cl(Mat
 $('f').onsubmit = async e => {
   e.preventDefault(); if (state !== 'ask') return; const name = $('in').value.replace(/\s+/g, ' ').trim(); if (!norm(name)) { $('em').textContent = 'พิมพ์ชื่อเล่นก่อนนะ'; $('in').focus(); return; }
   audio(); $('em').textContent = ''; state = 'wait'; t0 = performance.now() / 1000 + 1e6; $('in').blur(); cur = await wish(name);
-  $('hd').textContent = 'สุขสันต์วันคริสต์มาส'; $('fr').textContent = sign(cur); $('nm').textContent = cur.name; $('tx').textContent = cur.text;
+  $('hd').textContent = 'Merry Christmas'; $('fr').textContent = sign(cur); $('nm').textContent = cur.name; $('tx').textContent = cur.text;
   $('ask').style.opacity = 0; $('msg').hidden = false; $('msg').scrollTop = 0; setTimeout(() => { $('ask').hidden = true; build(); fit(); }, calm ? 0 : 600); fit(); t0 = performance.now() / 1000; state = 'go'; document.body.dataset.s = 'go';
 };
-function read() { state = 'read'; document.body.dataset.s = 'read'; }
-cv.onclick = () => { if (state === 'go') t0 = Math.min(t0, performance.now() / 1000 - GO - .4); };
+function read() { state = 'read'; hintAt = now() + 6; document.body.dataset.s = 'read'; }
+
 $('again').onclick = () => { state = 'ask'; cur = null; spark = []; document.body.dataset.s = 'ask'; $('msg').hidden = true; $('ask').hidden = false; $('ask').style.opacity = 1; $('in').value = ''; $('in').focus(); };
 
 /* ---------- บันทึกเป็นรูป ---------- */
@@ -295,7 +308,7 @@ async function card(u, wd = 400, ht = 711) {
   const k = 1080 / wd, c = el(wd * k, ht * k), x = c.getContext('2d'), l = layout(wd, ht); x.scale(k, k); backdrop(x, l, 1); drawTwinkles(x, twinkles(l), 1.3); beam(x, l, 1); bigStar(x, l.star.x, l.star.y, 1, 0);
   const r = rng(4); x.fillStyle = '#fff'; for (let i = 0; i < 60; i++) { x.globalAlpha = .35 + r() * .4; x.beginPath(); x.arc(r() * wd, r() * ht, .5 + r() * 1.5, 0, TAU); x.fill(); } x.globalAlpha = 1;
   x.textAlign = 'center'; x.shadowColor = 'rgba(7,18,46,.85)'; x.shadowBlur = 10 * k; let fs = 18, b; const top = l.star.y + 50, bot = l.gy - 166 * l.u; do { x.font = `400 ${fs}px Trirong, serif`; b = lines(x, u.text, 336); } while (b.length * fs * 1.75 + 158 > bot - top && (fs -= .5) > 9);
-  let y = top + Math.max(0, (bot - top - b.length * fs * 1.75 - 150) / 2) + 18; x.fillStyle = '#fdf6e3'; x.font = '400 17px Trirong, serif'; x.fillText('สุขสันต์วันคริสต์มาส', wd / 2, y);
+  let y = top + Math.max(0, (bot - top - b.length * fs * 1.75 - 150) / 2) + 18; x.fillStyle = '#fdf6e3'; x.font = '700 25px Charmonman, Trirong'; x.fillText('Merry Christmas', wd / 2, y);
   let ns = 60; x.font = `700 ${ns}px Charmonman, Trirong`; const nw = x.measureText(u.name).width; if (nw > 330) ns *= 330 / nw; x.font = `700 ${ns}px Charmonman, Trirong`; x.fillStyle = '#ffe08f'; y += 74; x.fillText(u.name, wd / 2, y); y += 40; x.fillStyle = '#fdf6e3'; x.font = `400 ${fs}px Trirong, serif`; for (const s of b) { x.fillText(s, wd / 2, y); y += fs * 1.75; }
   x.font = '700 23px Charmonman, Trirong'; x.fillStyle = '#ffe9b0'; x.fillText(sign(u), wd / 2, y + 10); return c;
 }
@@ -320,7 +333,69 @@ function music() {
 function mu() { $('mu').textContent = on ? 'เพลง เปิด' : 'เพลง ปิด'; $('mu').setAttribute('aria-pressed', on); }
 $('mu').onclick = () => { on = ac || !on ? !on : on; if (!ac && on) audio(); if (ac) { audio(); bus.gain.setTargetAtTime(on ? .8 : 0, ac.currentTime, .06); } try { localStorage.setItem('card_music', on ? '1' : '0'); } catch (e) {} mu(); }; mu();
 document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
-document.fonts.load('400 20px Trirong', 'กA').then(() => cur && fit()); addEventListener('resize', () => build()); build(); requestAnimationFrame(frame);
+document.fonts.load('400 20px Trirong', 'กA').then(() => cur && fit()); 
+/* ---------- ลูกเล่นแตะในฉาก ---------- */
+const FLOCK = [{ x: 146, y: 17, s: .95, f: 1, l: 1 }, { x: 176, y: 27, s: .8, f: 1, l: .7 }, { x: -112, y: 26, s: .78, f: -1, l: 1 }];
+let bubbles = [], meteors = [], wishes = 0, hintAt = 0;
+const now = () => performance.now() / 1000;
+function say(x, y, s) { bubbles = bubbles.filter(b => Math.hypot(b.x - x, b.y - y) > 40); bubbles.push({ x, y, s, t: now() }); }
+function burst(x, y, n = 22, v = 90) { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, q = v * (.35 + Math.random()); spark.push({ x, y, vx: Math.cos(a) * q, vy: Math.sin(a) * q + 14, a: .7 + Math.random() * .6, r: 1.2 + Math.random() * 2.6, st: i % 2 }); } }
+function meteor(x, y, d = 0) { meteors.push({ x, y, t: now() + d, l: Math.max(110, W * .3) }); }
+function drawPlay(c, t, lit) {
+  const u = L.u, n = now();
+  for (const b of FLOCK) { const e = b.j ? (n - b.j) / .9 : 1, h = e < 1 && !calm ? Math.abs(Math.sin(e * TAU)) * 24 * (1 - e) * u : 0; sheep(c, L.cx + b.x * u, L.gy + b.y * u - h, b.s * u, b.f, lit * b.l); }
+  meteors = meteors.filter(m => n - m.t < 1); c.lineCap = 'round';
+  for (const m of meteors) { const e = n - m.t; if (e < 0) continue; const k = 1 - (1 - e) ** 2, hx = m.x + (.5 - k) * m.l, hy = m.y + (k - .5) * m.l * .5, q = m.l * .55 * Math.sin(e * Math.PI), g = c.createLinearGradient(hx, hy, hx + q, hy - q * .5); g.addColorStop(0, `rgba(255,248,215,${1 - e * e})`); g.addColorStop(1, 'rgba(255,224,143,0)'); c.strokeStyle = g; c.lineWidth = 2.6; c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx + q, hy - q * .5); c.stroke(); c.fillStyle = `rgba(255,253,240,${1 - e * e})`; c.beginPath(); c.arc(hx, hy, 2.8, 0, TAU); c.fill(); }
+  bubbles = bubbles.filter(b => n - b.t < 1.9); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '600 16px Trirong, serif';
+  for (const b of bubbles) { const e = n - b.t, w = c.measureText(b.s).width + 24, x = cl(b.x, w / 2 + 8, W - w / 2 - 8), y = b.y - (calm ? 0 : ease(cl(e * 4)) * 8); c.globalAlpha = cl(e * 7) * cl((1.9 - e) * 4); c.fillStyle = '#fff8e2'; c.beginPath(); c.moveTo(b.x - 6, y + 13); c.lineTo(b.x, y + 23); c.lineTo(b.x + 6, y + 13); c.fill(); c.beginPath(); c.moveTo(x - w / 2 + 15, y - 16); c.arcTo(x + w / 2, y - 16, x + w / 2, y + 16, 15); c.arcTo(x + w / 2, y + 16, x - w / 2, y + 16, 15); c.arcTo(x - w / 2, y + 16, x - w / 2, y - 16, 15); c.arcTo(x - w / 2, y - 16, x + w / 2, y - 16, 15); c.fill(); c.fillStyle = '#3a2a1c'; c.fillText(b.s, x, y + 1); }
+  c.globalAlpha = 1; c.textAlign = 'start'; c.textBaseline = 'alphabetic';
+  if (state === 'read' && hintAt && n > hintAt && !document.querySelector('dialog[open]')) { hintAt = 0; hop(FLOCK[0], 'แตะฉันสิ'); meteor(W * .7, H * .1, .5); }
+}
+const voice = (type, pts, d, v, cut) => { if (!ac) return; const t = ac.currentTime + .02, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain(); o.type = type; pts.forEach(([a, p], i) => i ? o.frequency.linearRampToValueAtTime(p, t + a * d) : o.frequency.setValueAtTime(p, t)); f.type = 'lowpass'; f.frequency.value = cut; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + .05); g.gain.setValueAtTime(v, t + d * .7); g.gain.linearRampToValueAtTime(.0001, t + d); o.connect(f); f.connect(g); g.connect(bus); o.start(t); o.stop(t + d + .02); };
+const baa = p => voice('sawtooth', Array.from({ length: 13 }, (_, i) => [i / 12, p * (1 + (i % 2 ? .07 : -.05)) * (1 - i * .008)]), .62, .11, 1500);
+const chime = (...m) => { if (ac) m.forEach((x, i) => key(x, ac.currentTime + .02 + i * .09, .5, .16)); };
+function hop(b, s) { b.j = now(); say(L.cx + b.x * L.u, L.gy + (b.y - 46) * L.u, s); }
+function poke(x, y) {
+  const u = L.u, dx = (x - L.cx) / u, dy = (y - L.gy) / u, near = (a, b, r) => Math.hypot(dx - a, dy - b) < r;
+  const s = FLOCK.filter(b => near(b.x, b.y - 14, 26)).sort((a, b) => Math.abs(dx - a.x) - Math.abs(dx - b.x))[0];
+  if (s) { hop(s, ['แบ๊ะ~', 'Merry Christ-แบ๊ะ!', 'แบ๊ะ แบ๊ะ'][FLOCK.indexOf(s)]); baa([430, 520, 610][FLOCK.indexOf(s)]); return; }
+  if (near(-34, -44, 24)) { say(L.cx - 34 * u, L.gy - 92 * u, 'มอออ~'); voice('sawtooth', [[0, 120], [.3, 150], [1, 98]], 1.1, .16, 520); return; }
+  if (near(34, -46, 24)) { say(L.cx + 34 * u, L.gy - 96 * u, 'ฮี้ฮอ~'); voice('sawtooth', [[0, 420], [.22, 520], [.3, 230], [.5, 240], [.58, 500], [.78, 480], [.84, 220], [1, 200]], 1, .1, 1300); return; }
+  if (near(0, -22, 20)) { burst(L.cx, L.gy - 26 * u, 16, 50); chime(72, 76, 79, 84); return; }
+  if (Math.hypot(x - L.star.x, y - L.star.y) < 46 && state === 'read') { burst(L.star.x, L.star.y, 40, 130); chime(84, 79, 88, 91); return; }
+  if (dy < -166 || Math.abs(dx) > 200 && dy < -90) { meteor(x, y); chime([72, 74, 76, 79, 81, 84, 86][wishes % 7] + 12); if (++wishes % 7 === 0) { say(L.cx, L.gy - 146 * u, 'ฝนดาวตก! อธิษฐานเร็ว'); for (let i = 0; i < 16; i++) meteor(Math.random() * W * 1.1, Math.random() * H * .5, .15 + i * .13); chime(72, 76, 79, 84, 88, 91); } return; }
+  burst(x, y, 8, 45);
+}
+addEventListener('pointerup', e => { if (state === 'wait' || e.button || (e.target.closest && e.target.closest('button,input,form,dialog'))) return; if (state === 'go') { t0 = Math.min(t0, now() - GO - .4); return; } audio(); poke(e.clientX, e.clientY); });
+
+/* ---------- กล่องของขวัญ ---------- */
+const GIFTS = [
+  'กอดคนในบ้านหนึ่งคน แน่นๆ สักสิบวินาที',
+  'โทรหาคนที่ไม่ได้คุยกันนานแล้วสักคนวันนี้',
+  'ยิ้มให้คนที่เดินสวนกันสามคน เริ่มได้เลย',
+  'แบ่งขนมให้คนข้างๆ ชิ้นที่อร่อยที่สุดด้วยนะ',
+  'บอกขอบคุณคนที่ทำอาหารให้กินวันนี้',
+  'ถ่ายรูปกับคนที่รักหนึ่งใบ แล้วเก็บไว้ดูปีหน้า',
+  'ให้อภัยเรื่องเล็กๆ หนึ่งเรื่อง แล้วใจจะเบาขึ้น',
+  'สวดภาวนาสั้นๆ ให้คนหนึ่งที่กำลังเหนื่อย',
+  'ร้องเพลงคริสต์มาสหนึ่งท่อน ดังๆ ไม่ต้องอาย',
+  'เขียนเรื่องดีๆ ของปีนี้สามเรื่อง แล้วขอบคุณพระเจ้า',
+  'ชมใครสักคนจากใจจริง ก่อนหมดวันนี้',
+  'คืนนี้นอนเร็วขึ้นหนึ่งชั่วโมง ถือเป็นของขวัญให้ตัวเอง',
+];
+let taps = 0, bag = [];
+function wrapGift() { taps = 0; $('gb').hidden = false; $('gr').hidden = true; $('gp').textContent = 'แตะกล่อง 3 ครั้งเพื่อเปิด'; $('gb').classList.remove('open'); }
+$('gift').onclick = () => { audio(); wrapGift(); $('gd').showModal(); };
+$('gb').onclick = () => {
+  if (taps >= 3) return; taps++; chime(67 + taps * 4, 72 + taps * 4); const b = $('gb');
+  if (!calm) b.animate([{ transform: 'none' }, { transform: `translateY(${-8 * taps}px) rotate(${-4 * taps}deg)` }, { transform: `rotate(${4 * taps}deg)` }, { transform: 'none' }], { duration: 380, easing: 'ease-out' });
+  if (taps < 3) { $('gp').textContent = ['', 'อีก 2 ครั้ง', 'อีกครั้งเดียว!'][taps]; return; }
+  b.classList.add('open'); chime(72, 76, 79, 84, 88);
+  if (!calm) for (let i = 0; i < 30; i++) { const s = document.createElement('i'), a = -Math.PI / 2 + (Math.random() - .5) * 2.6, r = 90 + Math.random() * 150; s.className = 'cf'; s.style.background = ['#ffe08f', '#d8504a', '#fff8e2', '#5fae8b'][i % 4]; $('gd').append(s); s.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r}px) rotate(300deg)`, opacity: 1, offset: .5, easing: 'ease-in' }, { transform: `translate(${Math.cos(a) * r * 1.25}px,${Math.sin(a) * r + 210}px) rotate(700deg)`, opacity: 0 }], { duration: 1500 + Math.random() * 600, easing: 'cubic-bezier(.1,.7,.4,1)' }).onfinish = () => s.remove(); }
+  setTimeout(() => { if (!bag.length) bag = GIFTS.map((_, i) => i).sort(() => Math.random() - .5); cx.save(); cx.font = '400 22px Trirong, serif'; $('gt').textContent = lines(cx, GIFTS[bag.pop()], Math.min(W * .88, 380) - 48).join('\n'); cx.restore(); $('gb').hidden = true; $('gr').hidden = false; $('gp').textContent = 'ภารกิจคริสต์มาสของ ' + cur.name; }, calm ? 0 : 750);
+};
+$('gm').onclick = wrapGift; $('gc').onclick = () => $('gd').close();
+addEventListener('resize', () => build()); build(); requestAnimationFrame(frame);
 
 
 </script>
