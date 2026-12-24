@@ -123,14 +123,26 @@ function draw() {
   $('n1').hidden = !!mail.length; $('n2').hidden = !!who.length;
 }
 /* สั่งเปิดคำอวยพรให้ทุกคนก่อนเที่ยงคืน */
-const OPEN_AT = Date.UTC(2026, 11, 24, 17); let isOpen = false, sureOpen = false;
-function gateBar(msg) { $('op').hidden = Date.now() >= OPEN_AT; $('os').textContent = msg || (sureOpen ? 'เปิดให้ทุกคนตอนนี้เลยใช่ไหม' : isOpen ? 'เปิดคำอวยพรให้ทุกคนแล้ว' : 'คำอวยพรจะเปิดเองตอนเที่ยงคืน'); $('oy').textContent = sureOpen ? 'ใช่ เปิดเลย' : isOpen ? 'ปิดกลับไปรอเที่ยงคืน' : 'เปิดคำอวยพรเลย'; $('oy').className = isOpen ? '' : 'y'; $('on').hidden = !sureOpen; }
-$('on').onclick = () => { sureOpen = false; gateBar(); };
-$('oy').onclick = async () => {
-  if (!isOpen && !sureOpen) { sureOpen = true; return gateBar(); }
-  const want = !isOpen, b = [$('oy'), $('on')]; b.forEach(x => { x.disabled = true; }); $('os').textContent = want ? 'กำลังเปิด…' : 'กำลังปิด…'; let r = {}; try { r = await call({ a: 'open', on: want ? 1 : 0, k: key }); } catch (e) {}
-  b.forEach(x => { x.disabled = false; }); if (r.ok) { isOpen = !!r.open; sureOpen = false; gateBar(); } else gateBar(WHY[r.why] || 'สั่งไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่');
+const OPEN_AT = Date.UTC(2026, 11, 24, 17); let isOpen = false, sureOpen = false, left = 0, timer = 0, busy = false;
+function gateBar(msg) {
+  $('op').hidden = Date.now() >= OPEN_AT; if (busy) return;
+  $('os').textContent = msg || (left ? 'จะเปิดให้ทุกคนใน ' + left + ' วินาที' : sureOpen ? 'เปิดให้ทุกคนตอนนี้เลยใช่ไหม' : isOpen ? 'เปิดคำอวยพรให้ทุกคนแล้ว' : 'คำอวยพรจะเปิดเองตอนเที่ยงคืน');
+  $('oy').textContent = sureOpen ? 'ใช่ เปิดเลย' : isOpen ? 'ปิดกลับไปรอเที่ยงคืน' : 'เปิดคำอวยพรเลย'; $('oy').className = isOpen ? '' : 'y'; $('oy').hidden = !!left; $('on').hidden = !sureOpen; $('on').textContent = left ? 'ยกเลิก ยังไม่เปิด' : 'ยังไม่เปิด';
+}
+const calmDown = () => { clearInterval(timer); left = 0; sureOpen = false; $('oy').disabled = false; gateBar(); };
+async function order(want) { // ถ้าเน็ตหลุดกลางทาง ถามกล่องอีกทีว่าตอนนี้เปิดหรือปิดอยู่จริง
+  busy = true; const b = [$('oy'), $('on')]; b.forEach(x => { x.disabled = true; }); $('os').textContent = want ? 'กำลังเปิด…' : 'กำลังปิด…'; let r = {}, msg = '';
+  try { r = await call({ a: 'open', on: want ? 1 : 0, k: key }); } catch (e) {}
+  if (r.ok) isOpen = !!r.open; else { msg = WHY[r.why] || 'สั่งไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่'; try { const s = await call({ a: 'state' }); if (!s.why) { isOpen = !!s.open; if (isOpen === want) msg = ''; } } catch (e) {} }
+  busy = false; b.forEach(x => { x.disabled = false; }); sureOpen = false; gateBar(msg);
+}
+$('on').onclick = calmDown;
+$('oy').onclick = () => {
+  if (isOpen) return order(false);
+  if (!sureOpen) { sureOpen = true; gateBar(); $('oy').disabled = true; setTimeout(() => { if (!busy) $('oy').disabled = false; }, 1200); return; } // กันแตะซ้ำติดกัน
+  left = 5; gateBar(); clearInterval(timer); timer = setInterval(() => { if (--left > 0) return gateBar(); clearInterval(timer); left = 0; order(true); }, 1000);
 };
+document.addEventListener('visibilitychange', () => { if (document.hidden && sureOpen && !busy) calmDown(); }); // ออกจากหน้านี้ก่อนครบเวลา ถือว่ายกเลิก
 let now = null;
 function read(m) {
   now = m; sure(false);
