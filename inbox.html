@@ -49,7 +49,7 @@ h1::before{content:'';display:block;width:84px;height:84px;margin:0 auto -4px;ba
 #who li{display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:baseline;padding:12px 2px;border-bottom:1px solid rgba(253,246,227,.18)}
 #who li b{font-weight:600;font-size:19px;overflow-wrap:anywhere}
 #who time{font-size:15px;color:#d3e0ec}
-#who li span{grid-column:1/-1;font-size:15px;color:#d3e0ec}
+#who li span{font-size:15px;color:#d3e0ec}
 #who li span i{font-style:normal;color:#ffe08f}
 /* จดหมาย */
 dialog{border:0;padding:0;background:none;color:#2b2438;width:min(90vw,430px);max-height:94vh;overflow:auto}
@@ -67,6 +67,8 @@ dialog::backdrop{background:rgba(4,10,28,.78)}
 @media(prefers-reduced-motion:no-preference){dialog[open] .paper{animation:up .38s cubic-bezier(.2,.8,.3,1)}@keyframes up{from{transform:translateY(46px) scale(.94);opacity:0}}}
 
 .row[hidden]{display:none}#op{max-width:380px;margin:14px auto 18px;padding:12px 14px 14px;border-radius:16px;background:rgba(7,18,46,.55);text-align:center}#op p{margin:0;font-size:16px}#op .row{margin-top:8px}#op button[hidden]{display:none}h1{font-size:clamp(26px,9vw,60px);white-space:nowrap}#dy{background:#a83232}
+#list .x{justify-self:end;border:0;background:none;color:#ffd9b8;font-size:15px;min-width:44px;min-height:40px;padding:0 6px;text-decoration:underline;text-underline-offset:4px}
+#wb{text-align:center;margin-top:18px}#wb p{margin:0;color:#fdf6e3;font-size:15px}#wb .row{margin-top:8px}#wb button[hidden]{display:none}#wy{background:#a83232}
 #lock p{margin:0}#lock .er{min-height:1.7em;font-size:16px;color:#ffd9b8}#hint{font-size:16px;color:#d3e0ec}
 button:disabled{opacity:.65;cursor:default}
 .none{max-width:22em;margin:30px auto;text-align:center;color:#d3e0ec}
@@ -89,7 +91,7 @@ button:disabled{opacity:.65;cursor:default}
   <div id="op" hidden><p id="os" aria-live="polite"></p><div class="row"><button class="y" id="oy"></button><button id="on" hidden>ยังไม่เปิด</button></div></div>
   <div role="tablist" aria-label="เลือกดู"><button role="tab" id="t1" aria-controls="p1" aria-selected="true">คำอวยพร</button><button role="tab" id="t2" aria-controls="who" aria-selected="false">ใครมาเปิดบ้าง</button></div>
   <section id="p1" role="tabpanel" aria-labelledby="t1"><ul id="mail"></ul><p class="none" id="n1" hidden>ยังไม่มีจดหมาย พอเพื่อนเขียนส่งมา ซองจะขึ้นตรงนี้</p></section>
-  <section id="who" role="tabpanel" aria-labelledby="t2" hidden><ul id="list"></ul><p class="none" id="n2" hidden>ยังไม่มีใครมาเปิด</p></section>
+  <section id="who" role="tabpanel" aria-labelledby="t2" hidden><ul id="list"></ul><p class="none" id="n2" hidden>ยังไม่มีใครมาเปิด</p><div id="wb"><p id="ws" aria-live="polite"></p><div class="row"><button id="wu" hidden>เอากลับมา</button><button id="wa" hidden>ล้างรายชื่อทั้งหมด</button><button id="wy" hidden>ล้างเลย</button><button class="y" id="wn" hidden>ไม่ล้าง</button></div></div></section>
   <button id="out">ล็อกกล่องในเครื่องนี้</button>
 </main>
 
@@ -97,7 +99,7 @@ button:disabled{opacity:.65;cursor:default}
 
 <script>
 const BOX = 'https://script.google.com/macros/s/AKfycbzxF8MhpO5UeJr0ayhrFVknLztTek5rNQf35hTYSWFDmDIWZ6ao_lGvp8PXpM6PbplYuQ/exec', $ = i => document.getElementById(i);
-let key = '', mail = [], who = [], view = 1, at = 0, file = null, fresh = false; try { key = localStorage.getItem('inbox_key') || ''; } catch (e) {}
+let key = '', mail = [], all = [], view = 1, at = 0, file = null, fresh = false; try { key = localStorage.getItem('inbox_key') || ''; } catch (e) {}
 async function call(b) { const a = new AbortController(), t = setTimeout(() => a.abort(), 30000); try { return await (await fetch(BOX, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b), signal: a.signal })).json(); } finally { clearTimeout(t); } }
 const save = k => { key = k; try { k ? localStorage.setItem('inbox_key', k) : localStorage.removeItem('inbox_key'); } catch (e) {} };
 async function derive(p) { // ตัวรหัสจริงไม่ออกจากเครื่องนี้
@@ -108,6 +110,11 @@ const WHY = { pass: 'รหัสไม่ถูก ลองใหม่อี�
 
 function when(d) { const x = new Date(d), n = new Date(), day = v => new Date(v.getFullYear(), v.getMonth(), v.getDate()).getTime(), g = Math.round((day(n) - day(x)) / 864e5), h = String(x.getHours()).padStart(2, '0') + ':' + String(x.getMinutes()).padStart(2, '0'); return (g === 0 ? 'วันนี้ ' : g === 1 ? 'เมื่อวาน ' : x.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) + ' ') + h; }
 const el = (t, s, c) => { const e = document.createElement(t); if (s != null) e.textContent = s; if (c) e.className = c; return e; };
+/* ลบรายชื่อคนเข้าเว็บออกจากกล่องในเครื่องนี้ ถ้าเข้ามาอีกจะขึ้นใหม่ และนับครั้งใหม่ */
+let gone = {}, undo = null, wipe = false, wmsg = ''; try { gone = JSON.parse(localStorage.getItem('inbox_gone')) || {}; } catch (e) {}
+const seen = list => list.map(w => { const g = Object.hasOwn(gone, same(w.n)) ? gone[same(w.n)] : null; return !g ? w : new Date(w.d) > new Date(g.d) ? { ...w, c: Math.max(1, w.c - g.c), all: w.c } : null; }).filter(Boolean);
+const keep = g => { gone = g; try { localStorage.setItem('inbox_gone', JSON.stringify(g)); } catch (e) {} };
+function drop(list, msg) { undo = gone; const g = { ...gone }; for (const w of list) g[same(w.n)] = { c: w.all || w.c, d: w.d }; keep(g); wipe = false; wmsg = msg; draw(); }
 const tidy = s => s.replace(/\n{3,}/g, '\n\n');
 const same = s => s.toLowerCase().replace(/\s+/g, ' ');
 const star = '<path fill="#ffe08f" d="M80 64q1.500 9 10 11-8.500 2-10 11-1.500-9-10-11 8.500-2 10-11z"/>';
@@ -115,12 +122,14 @@ const SEAL = `<svg viewBox="0 0 160 122" aria-hidden="true"><rect x="4" y="16" w
 const OPEN = `<svg viewBox="0 0 160 122" aria-hidden="true"><path d="M5 52L74 5q6-4 12 0l69 47z" fill="#d9c592"/><rect x="18" y="14" width="124" height="80" rx="3" fill="#fffdf4"/><path d="M36 30h88M36 42h88M36 54h58" stroke="#cdbf9e" stroke-width="3" stroke-linecap="round"/><path d="M4 52l70 40q6 3 12 0l70-40v59q0 7-7 7H11q-7 0-7-7z" fill="#f3e3bd"/><path d="M7 116l62-28M153 116L91 88" stroke="#dcc793" stroke-width="2"/></svg>`;
 
 function draw() {
+  const who = seen(all);
   const u = mail.filter(m => !m.r).length, sent = new Set(mail.map(m => same(m.n))), b = s => el('b', s);
   if (view === 1) $('sum').replaceChildren('มีคำอวยพร ', b(mail.length + ' ฉบับ'), ...(u ? [' ยังไม่ได้เปิด ', b(u + ' ฉบับ')] : mail.length ? [' เปิดอ่านครบแล้ว'] : []));
   else $('sum').replaceChildren('มีคนเปิดเว็บ ', b(who.length + ' ชื่อ'), ' ส่งคำอวยพร ', b(who.filter(w => sent.has(same(w.n))).length + ' ชื่อ'));
   $('mail').replaceChildren(...mail.map(m => { const l = el('li'), e = el('button', null, 'env'); e.innerHTML = m.r ? OPEN : SEAL; e.append(el('strong', 'จาก ' + m.n, 'hand'), el('small', m.r ? when(m.d) : 'ยังไม่ได้เปิด')); e.onclick = () => read(m); l.append(e); return l; }));
-  $('list').replaceChildren(...who.map(w => { const l = el('li'), s = el('span', 'เปิดเว็บ ' + w.c + ' ครั้ง '); if (sent.has(same(w.n))) s.append(el('i', 'ส่งคำอวยพรแล้ว')); l.append(el('b', w.n), el('time', when(w.d)), s); return l; }));
+  $('list').replaceChildren(...who.map(w => { const l = el('li'), s = el('span', 'เปิดเว็บ ' + w.c + ' ครั้ง '); if (sent.has(same(w.n))) s.append(el('i', 'ส่งคำอวยพรแล้ว')); const x = el('button', 'ลบ', 'x'); x.setAttribute('aria-label', 'ลบ ' + w.n); x.onclick = () => drop([w], 'ลบ ' + w.n + ' แล้ว'); l.append(el('b', w.n), el('time', when(w.d)), s, x); return l; }));
   $('n1').hidden = !!mail.length; $('n2').hidden = !!who.length;
+  $('ws').textContent = wipe ? 'ล้างรายชื่อทั้ง ' + who.length + ' ชื่อเลยไหม' : wmsg; $('wu').hidden = wipe || !undo; $('wa').hidden = wipe || !who.length; $('wy').hidden = $('wn').hidden = !wipe;
 }
 /* สั่งเปิดคำอวยพรให้ทุกคนก่อนเที่ยงคืน */
 const OPEN_AT = Date.UTC(2026, 11, 24, 17); let isOpen = false, sureOpen = false, left = 0, timer = 0, busy = false;
@@ -156,7 +165,7 @@ $('dy').onclick = async () => {
   const m = now, b = [$('dy'), $('dn')]; b.forEach(x => { x.disabled = true; }); $('note').textContent = 'กำลังลบ…'; let r = {}; try { r = await call({ a: 'del', id: m.id, k: key }); } catch (e) {}
   b.forEach(x => { x.disabled = false; }); if (r.ok) { mail = mail.filter(x => x.id !== m.id); draw(); } if (now !== m || !$('dl').open) return; if (r.ok) $('dl').close(); else $('note').textContent = WHY[r.why] || 'ลบไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่';
 };
-async function load() { const r = await call({ a: 'list', k: key }); if (!r.ok) return r.why; mail = r.mail; who = r.who; at = Date.now(); isOpen = !!r.open; gateBar(); draw(); $('lock').hidden = true; $('box').hidden = false; return ''; }
+async function load() { const r = await call({ a: 'list', k: key }); if (!r.ok) return r.why; mail = r.mail; all = r.who; at = Date.now(); isOpen = !!r.open; gateBar(); draw(); $('lock').hidden = true; $('box').hidden = false; return ''; }
 function gate(set) { fresh = !set; $('k2').hidden = set; $('k1').placeholder = set ? 'รหัสเปิดกล่องจดหมาย' : 'ตั้งรหัสใหม่ อย่างน้อย 6 ตัว'; $('k1').setAttribute('aria-label', $('k1').placeholder); $('k1').autocomplete = set ? 'current-password' : 'new-password'; $('kb').textContent = set ? 'เปิดกล่องจดหมาย' : 'ตั้งรหัส'; $('hint').textContent = set ? '' : 'เปิดครั้งแรก ตั้งรหัสที่มีแค่คุณรู้'; }
 $('lf').onsubmit = async e => {
   e.preventDefault(); const p = $('k1').value, er = s => { $('ke').textContent = s; };
@@ -168,7 +177,8 @@ async function start() { $('kb').disabled = true; $('ke').textContent = 'กำ�
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('box').hidden && !$('dl').open && Date.now() - at > 30000) load().catch(() => {}); });
 const tab = k => { view = k; for (const [t, p, i] of [['t1', 'p1', 1], ['t2', 'who', 2]]) { $(t).setAttribute('aria-selected', i === k); $(p).hidden = i !== k; } draw(); };
 $('t1').onclick = () => tab(1); $('t2').onclick = () => tab(2); $('dc').onclick = () => $('dl').close();
-$('out').onclick = () => { save(''); mail = []; who = []; draw(); $('box').hidden = true; $('lock').hidden = false; gate(true); };
+$('wa').onclick = () => { wipe = true; draw(); }; $('wn').onclick = () => { wipe = false; draw(); }; $('wy').onclick = () => drop(seen(all), 'ล้างรายชื่อแล้ว'); $('wu').onclick = () => { keep(undo); undo = null; wmsg = 'เอากลับมาแล้ว'; draw(); };
+$('out').onclick = () => { save(''); mail = []; all = []; undo = null; wipe = false; wmsg = ''; draw(); $('box').hidden = true; $('lock').hidden = false; gate(true); };
 
 /* ---------- บันทึกจดหมายเป็นรูป ---------- */
 function lines(c, s, w) { // ตัดบรรทัดภาษาไทยตามคำ
