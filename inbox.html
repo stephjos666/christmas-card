@@ -66,7 +66,7 @@ dialog::backdrop{background:rgba(4,10,28,.78)}
 .tag{position:fixed;left:0;right:0;bottom:0;margin:0;padding:8px 14px max(8px,env(safe-area-inset-bottom));background:#07122e;color:#ffe9b0;text-align:center;font-size:14px}
 @media(prefers-reduced-motion:no-preference){dialog[open] .paper{animation:up .38s cubic-bezier(.2,.8,.3,1)}@keyframes up{from{transform:translateY(46px) scale(.94);opacity:0}}}
 
-.row[hidden]{display:none}h1{font-size:clamp(26px,9vw,60px);white-space:nowrap}#dy{background:#a83232}
+.row[hidden]{display:none}#op{max-width:380px;margin:14px auto 18px;padding:12px 14px 14px;border-radius:16px;background:rgba(7,18,46,.55);text-align:center}#op p{margin:0;font-size:16px}#op .row{margin-top:8px}#op button[hidden]{display:none}h1{font-size:clamp(26px,9vw,60px);white-space:nowrap}#dy{background:#a83232}
 #lock p{margin:0}#lock .er{min-height:1.7em;font-size:16px;color:#ffd9b8}#hint{font-size:16px;color:#d3e0ec}
 button:disabled{opacity:.65;cursor:default}
 .none{max-width:22em;margin:30px auto;text-align:center;color:#d3e0ec}
@@ -86,6 +86,7 @@ button:disabled{opacity:.65;cursor:default}
 <main class="wrap" id="box" hidden>
   <h1>Merry Christmas นีโน่</h1>
   <p class="sum" id="sum" aria-live="polite"></p>
+  <div id="op" hidden><p id="os" aria-live="polite"></p><div class="row"><button class="y" id="oy"></button><button id="on" hidden>ยังไม่เปิด</button></div></div>
   <div role="tablist" aria-label="เลือกดู"><button role="tab" id="t1" aria-controls="p1" aria-selected="true">คำอวยพร</button><button role="tab" id="t2" aria-controls="who" aria-selected="false">ใครมาเปิดบ้าง</button></div>
   <section id="p1" role="tabpanel" aria-labelledby="t1"><ul id="mail"></ul><p class="none" id="n1" hidden>ยังไม่มีจดหมาย พอเพื่อนเขียนส่งมา ซองจะขึ้นตรงนี้</p></section>
   <section id="who" role="tabpanel" aria-labelledby="t2" hidden><ul id="list"></ul><p class="none" id="n2" hidden>ยังไม่มีใครมาเปิด</p></section>
@@ -121,6 +122,15 @@ function draw() {
   $('list').replaceChildren(...who.map(w => { const l = el('li'), s = el('span', 'เปิดเว็บ ' + w.c + ' ครั้ง '); if (sent.has(same(w.n))) s.append(el('i', 'ส่งคำอวยพรแล้ว')); l.append(el('b', w.n), el('time', when(w.d)), s); return l; }));
   $('n1').hidden = !!mail.length; $('n2').hidden = !!who.length;
 }
+/* สั่งเปิดคำอวยพรให้ทุกคนก่อนเที่ยงคืน */
+const OPEN_AT = Date.UTC(2026, 11, 24, 17); let isOpen = false, sureOpen = false;
+function gateBar(msg) { $('op').hidden = Date.now() >= OPEN_AT; $('os').textContent = msg || (sureOpen ? 'เปิดให้ทุกคนตอนนี้เลยใช่ไหม' : isOpen ? 'เปิดคำอวยพรให้ทุกคนแล้ว' : 'คำอวยพรจะเปิดเองตอนเที่ยงคืน'); $('oy').textContent = sureOpen ? 'ใช่ เปิดเลย' : isOpen ? 'ปิดกลับไปรอเที่ยงคืน' : 'เปิดคำอวยพรเลย'; $('oy').className = isOpen ? '' : 'y'; $('on').hidden = !sureOpen; }
+$('on').onclick = () => { sureOpen = false; gateBar(); };
+$('oy').onclick = async () => {
+  if (!isOpen && !sureOpen) { sureOpen = true; return gateBar(); }
+  const want = !isOpen, b = [$('oy'), $('on')]; b.forEach(x => { x.disabled = true; }); $('os').textContent = want ? 'กำลังเปิด…' : 'กำลังปิด…'; let r = {}; try { r = await call({ a: 'open', on: want ? 1 : 0, k: key }); } catch (e) {}
+  b.forEach(x => { x.disabled = false; }); if (r.ok) { isOpen = !!r.open; sureOpen = false; gateBar(); } else gateBar(WHY[r.why] || 'สั่งไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่');
+};
 let now = null;
 function read(m) {
   now = m; sure(false);
@@ -134,7 +144,7 @@ $('dy').onclick = async () => {
   const m = now, b = [$('dy'), $('dn')]; b.forEach(x => { x.disabled = true; }); $('note').textContent = 'กำลังลบ…'; let r = {}; try { r = await call({ a: 'del', id: m.id, k: key }); } catch (e) {}
   b.forEach(x => { x.disabled = false; }); if (r.ok) { mail = mail.filter(x => x.id !== m.id); draw(); } if (now !== m || !$('dl').open) return; if (r.ok) $('dl').close(); else $('note').textContent = WHY[r.why] || 'ลบไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่';
 };
-async function load() { const r = await call({ a: 'list', k: key }); if (!r.ok) return r.why; mail = r.mail; who = r.who; at = Date.now(); draw(); $('lock').hidden = true; $('box').hidden = false; return ''; }
+async function load() { const r = await call({ a: 'list', k: key }); if (!r.ok) return r.why; mail = r.mail; who = r.who; at = Date.now(); isOpen = !!r.open; gateBar(); draw(); $('lock').hidden = true; $('box').hidden = false; return ''; }
 function gate(set) { fresh = !set; $('k2').hidden = set; $('k1').placeholder = set ? 'รหัสเปิดกล่องจดหมาย' : 'ตั้งรหัสใหม่ อย่างน้อย 6 ตัว'; $('k1').setAttribute('aria-label', $('k1').placeholder); $('k1').autocomplete = set ? 'current-password' : 'new-password'; $('kb').textContent = set ? 'เปิดกล่องจดหมาย' : 'ตั้งรหัส'; $('hint').textContent = set ? '' : 'เปิดครั้งแรก ตั้งรหัสที่มีแค่คุณรู้'; }
 $('lf').onsubmit = async e => {
   e.preventDefault(); const p = $('k1').value, er = s => { $('ke').textContent = s; };
