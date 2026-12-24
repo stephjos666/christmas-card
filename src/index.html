@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คำอวยพรคริสต์มาส จาก นีโน่</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="มีคำอวยพรรออยู่ พิมพ์ชื่อเล่นเพื่อเปิดอ่าน">
+<meta name="theme-color" content="#07122e">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="สุขสันต์วันคริสต์มาส">
+<meta property="og:description" content="มีคำอวยพรรออยู่ พิมพ์ชื่อเล่นเพื่อเปิดอ่าน">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/*URL*/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312305c'/%3E%3Cpath d='M16 2l2.6 11.4L28 16l-9.4 2.6L16 30l-2.6-11.4L4 16l9.4-2.6z' fill='%23ffe08f'/%3E%3C/svg%3E">
+<style>
+/*FONTS*/
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#07122e}
+body{font:400 18px/1.75 Trirong,"Noto Serif Thai",serif;color:#fdf6e3;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+#cv{position:fixed;left:0;top:0}
+h1,#nm,#fr{font-family:Charmonman,Trirong,cursive;font-weight:700}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ffe08f;outline-offset:3px}
+.box{position:fixed;left:var(--x);width:min(88vw,520px);transform:translateX(-50%);text-align:center;text-shadow:0 1px 10px rgba(7,18,46,.75)}
+.side .box{width:min(48vw,480px)}
+#ask{top:var(--ask);transition:opacity .6s}
+#ask h1{font-size:clamp(38px,min(11vw,8vh),68px);line-height:1.5;margin:0;color:#ffe9b0}
+#ask p{margin:0 0 20px}
+#ask form{display:flex;gap:10px;max-width:400px;margin:auto}
+#in{flex:1;min-width:0;height:54px;border:2px solid #ffe08f;border-radius:14px;background:rgba(7,18,46,.72);padding:0 16px;font-size:19px;text-align:center}
+#in::placeholder{color:#b9cad9;opacity:1}
+.go{height:54px;border:0;border-radius:14px;background:#ffd978;color:#2a1c10;font-weight:600;padding:0 22px;white-space:nowrap}
+#em{min-height:1.75em;margin:8px 0 0!important;font-size:16px;color:#ffd9b8}
+#msg{top:var(--top);height:var(--mh);display:flex;flex-direction:column;justify-content:safe center;overflow:hidden auto;scrollbar-width:none}
+#hd{margin:0;font-size:clamp(17px,2.4vh,22px)}
+#nm{margin:0;padding-top:.12em;line-height:1.55;color:#ffe08f;white-space:nowrap;font-size:64px;text-shadow:0 0 26px rgba(255,205,100,.55),0 2px 8px rgba(7,18,46,.8)}
+#tx{margin:2px 0 0;font-size:clamp(17px,2.65vh,24px);line-height:1.8;white-space:pre-line}
+#fr{margin:8px 0 0;font-size:clamp(20px,2.9vh,28px);line-height:1.6;color:#ffe9b0}
+#msg>*{opacity:0}
+body[data-s=read] #msg>*{opacity:1;transition:opacity 1.1s}
+body[data-s=read] #tx{transition-delay:1.5s}body[data-s=read] #fr{transition-delay:2.6s}
+#nm{clip-path:inset(-40% 100% -40% -60vw)}
+body[data-s=read] #nm{clip-path:inset(-40% -60vw -40% -60vw);transition:clip-path 1.7s cubic-bezier(.4,0,.3,1) .3s,opacity .1s}
+#act{position:fixed;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .8s}
+body[data-s=read] #act{opacity:1;pointer-events:auto;transition-delay:3.2s}
+#act button,#mu,#sv button{height:46px;border:0;border-radius:13px;padding:0 18px;font-size:16px;font-weight:600;background:#123257;color:#fdf6e3}
+#act .y,#sv .y{background:#ffd978;color:#2a1c10}
+#mu{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));height:40px;padding:0 14px;font-size:15px;font-weight:400;background:rgba(7,18,46,.6);z-index:2}
+#sv{border:0;padding:16px;border-radius:22px;background:#0d2447;color:inherit;text-align:center;max-width:min(92vw,420px);max-height:96dvh}
+#sv::backdrop{background:rgba(4,10,28,.82)}
+#sv img{display:block;margin:0 auto;max-width:100%;max-height:calc(96dvh - 160px);border-radius:12px;-webkit-touch-callout:default}
+#sv p{margin:8px 0;font-size:16px}
+#sv div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(min-width:700px) and (min-height:600px){#tx{font-size:23px}#hd{font-size:21px}#fr{font-size:30px}}
+@media(max-width:400px){#ask form{flex-direction:column}.go{width:100%}#in{flex:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body data-s="ask">
+<canvas id="cv" role="img" aria-label="คืนคริสต์มาสที่เบธเลเฮม พระกุมารเยซู พระแม่มารีย์ และนักบุญโยเซฟอยู่ในถ้ำ"></canvas>
+<button id="mu" aria-pressed="true">เพลง เปิด</button>
+<main>
+  <section id="ask" class="box">
+    <h1>สุขสันต์วันคริสต์มาส</h1>
+    <p>มีคำอวยพรรออยู่ พิมพ์ชื่อเล่นเพื่อเปิดอ่าน</p>
+    <form id="f"><input id="in" maxlength="24" placeholder="ชื่อเล่น" aria-label="ชื่อเล่น" autocomplete="off" enterkeyhint="go"><button class="go">เปิดคำอวยพร</button></form>
+    <p id="em" aria-live="polite"></p>
+  </section>
+  <section id="msg" class="box" hidden aria-live="polite">
+    <p id="hd">สุขสันต์วันคริสต์มาส</p><p id="nm"></p><p id="tx"></p><p id="fr">จาก นีโน่</p>
+  </section>
+</main>
+<div id="act"><button class="y" id="save">บันทึกเป็นรูป</button><button id="again">พิมพ์ชื่ออื่น</button></div>
+<dialog id="sv"><img id="im" alt="การ์ดอวยพรคริสต์มาส"><p>กดค้างที่รูปเพื่อบันทึก</p><div><button class="y" id="sh">แชร์หรือบันทึก</button><button id="cx">ปิด</button></div></dialog>
+<script>
+/*SCENE*/
+/*MESSAGES*/
+const SPECIAL = /*SPECIAL*/{};
+/*APP*/
+</script>
+</body>
+</html>

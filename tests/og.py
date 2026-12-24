@@ -1,0 +1,7 @@
+from playwright.sync_api import sync_playwright
+import base64
+with sync_playwright() as p:
+  b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']);g=b.new_page();g.on('pageerror',lambda e:print('ERR',e));g.goto('http://localhost:8130/dev.html');g.wait_for_timeout(500)
+  d=g.evaluate("""async()=>{await document.fonts.load('700 60px Charmonman','กA');await document.fonts.load('400 20px Trirong','ก');const c=el(1200,630),x=c.getContext('2d'),l=layout(1200,630);l.star.y=80;backdrop(x,l,1);drawTwinkles(x,twinkles(l),1);beam(x,l,1);bigStar(x,600,80,1.2,0);x.textAlign='center';x.shadowColor='rgba(7,18,46,.9)';x.shadowBlur=14;x.fillStyle='#ffe08f';x.font='700 78px Charmonman';x.fillText('สุขสันต์วันคริสต์มาส',600,250);x.fillStyle='#fdf6e3';x.font='400 32px Trirong';x.fillText('พิมพ์ชื่อเล่นเพื่อเปิดคำอวยพร',600,322);return c.toDataURL('image/png')}""");open('/home/claude/christmas-card/og.png','wb').write(base64.b64decode(d.split(',')[1]))
+  # ระดับเสียงของเพลง 1 รอบ
+  print(g.evaluate("""async()=>{const o=new OfflineAudioContext(1,44100*56,44100);ac=o;bus=o.createGain();bus.gain.value=.8;bus.connect(o.destination);let bt=.1;for(let bar=0;bar<24;bar++){let t=bt;for(const x of G[bar].match(/[A-G]\\d\\d/g)){const m=12*(+x[1]+1)+NOTE[x[0]],l=+x[2]*Q;key(m,t,l,.3);t+=l}LH[CH[bar]].forEach((m,i)=>key(m,bt+i*Q,Q*1.8,i?.085:.15));bt+=6*Q}const d=(await o.startRendering()).getChannelData(0);let p=0,s=0;for(const v of d){p=Math.max(p,Math.abs(v));s+=v*v}return ['sec',bt,'peak',p,'rms',Math.sqrt(s/d.length)]}"""))

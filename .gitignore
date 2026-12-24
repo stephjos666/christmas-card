@@ -1,0 +1,4 @@
+node_modules
+specials.json
+*.png
+!og.png
