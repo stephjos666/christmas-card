@@ -3,6 +3,3 @@
 - คำอวยพรทั่วไป: `src/messages.js`
 - คำอวยพรเฉพาะคน: `specials.json` (เก็บในเครื่องเท่านั้น) `[{"names":["ชื่อ","name"],"text":"ข้อความ"}]`
 - รวมไฟล์: `npm i && node tools/build.js`
-
-## การ์ดปีใหม่ 2570
-อยู่ใน `newyear/` แยกจากหน้าคริสต์มาส แก้แล้วรัน `npm i && node newyear/build.js` ต้องมี `newyear/specials.json` (เก็บในเครื่องเท่านั้น)
