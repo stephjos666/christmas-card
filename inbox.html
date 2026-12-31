@@ -165,7 +165,7 @@ $('dy').onclick = async () => {
   const m = now, b = [$('dy'), $('dn')]; b.forEach(x => { x.disabled = true; }); $('note').textContent = 'กำลังลบ…'; let r = {}; try { r = await call({ a: 'del', id: m.id, k: key }); } catch (e) {}
   b.forEach(x => { x.disabled = false; }); if (r.ok) { mail = mail.filter(x => x.id !== m.id); draw(); } if (now !== m || !$('dl').open) return; if (r.ok) $('dl').close(); else $('note').textContent = WHY[r.why] || 'ลบไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วลองใหม่';
 };
-async function load() { const r = await call({ a: 'list', k: key }); if (!r.ok) return r.why; mail = r.mail; all = r.who; at = Date.now(); isOpen = !!r.open; gateBar(); draw(); $('lock').hidden = true; $('box').hidden = false; return ''; }
+async function load() { const r = await call({ a: 'list', k: key }); if (!r.ok) return r.why; const xmas = x => !x.n.startsWith('2027 '); mail = r.mail.filter(xmas); all = r.who.filter(xmas); at = Date.now(); isOpen = !!r.open; gateBar(); draw(); $('lock').hidden = true; $('box').hidden = false; return ''; }
 function gate(set) { fresh = !set; $('k2').hidden = set; $('k1').placeholder = set ? 'รหัสเปิดกล่องจดหมาย' : 'ตั้งรหัสใหม่ อย่างน้อย 6 ตัว'; $('k1').setAttribute('aria-label', $('k1').placeholder); $('k1').autocomplete = set ? 'current-password' : 'new-password'; $('kb').textContent = set ? 'เปิดกล่องจดหมาย' : 'ตั้งรหัส'; $('hint').textContent = set ? '' : 'เปิดครั้งแรก ตั้งรหัสที่มีแค่คุณรู้'; }
 $('lf').onsubmit = async e => {
   e.preventDefault(); const p = $('k1').value, er = s => { $('ke').textContent = s; };
